@@ -8,4 +8,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
-  m_configObjects: {}
+  m_configObjects:
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: a6eb83b8b893e403aa14dad5322832bc, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 9b5568a07512442dc8a449ad1afd38b7, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: e1db6d373aeef42cd8e0f3a260ce1d96, type: 2}
