@@ -577,14 +577,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   modelRelativeDir: sherpa-models/zipformer-en-2023-06-26
-  encoderFile: encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx
-  encoderFileFallback: encoder-epoch-99-avg-1-chunk-16-left-128.onnx
-  decoderFile: decoder-epoch-99-avg-1-chunk-16-left-128.onnx
-  decoderFileFallback: decoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx
-  joinerFile: joiner-epoch-99-avg-1-chunk-16-left-128.int8.onnx
-  joinerFileFallback: joiner-epoch-99-avg-1-chunk-16-left-128.onnx
+  encoderFile: encoder-epoch-99-avg-1.onnx
+  encoderFileFallback: encoder-epoch-99-avg-1.onnx
+  decoderFile: decoder-epoch-99-avg-1.onnx
+  decoderFileFallback: decoder-epoch-99-avg-1.onnx
+  joinerFile: joiner-epoch-99-avg-1.onnx
+  joinerFileFallback: joiner-epoch-99-avg-1.onnx
   tokensFile: tokens.txt
+  bpeModelFile: 
   installOnStart: 1
+  forceReinstall: 0
   verboseLogging: 1
   progressLogIntervalSeconds: 0.75
 --- !u!114 &1572801382

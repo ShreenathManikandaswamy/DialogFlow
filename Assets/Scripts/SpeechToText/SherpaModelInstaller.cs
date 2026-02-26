@@ -16,14 +16,14 @@ namespace DialogFlow.SpeechToText
         [SerializeField] private string modelRelativeDir = "sherpa-models/zipformer-en-2023-06-26";
 
         [Header("Model files (filenames only)")]
-        [SerializeField] private string encoderFile = "encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx";
-        [SerializeField] private string encoderFileFallback = "encoder-epoch-99-avg-1-chunk-16-left-128.onnx";
-        [SerializeField] private string decoderFile = "decoder-epoch-99-avg-1-chunk-16-left-128.onnx";
-        [SerializeField] private string decoderFileFallback = "decoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx";
-        [SerializeField] private string joinerFile = "joiner-epoch-99-avg-1-chunk-16-left-128.int8.onnx";
-        [SerializeField] private string joinerFileFallback = "joiner-epoch-99-avg-1-chunk-16-left-128.onnx";
+        [SerializeField] private string encoderFile = "encoder-epoch-99-avg-1.onnx";
+        [SerializeField] private string encoderFileFallback = "";
+        [SerializeField] private string decoderFile = "decoder-epoch-99-avg-1.onnx";
+        [SerializeField] private string decoderFileFallback = "";
+        [SerializeField] private string joinerFile = "joiner-epoch-99-avg-1.onnx";
+        [SerializeField] private string joinerFileFallback = "";
         [SerializeField] private string tokensFile = "tokens.txt";
-        [SerializeField] private string bpeModelFile = "bpe.model";
+        [SerializeField] private string bpeModelFile = "";
 
         [SerializeField] private bool installOnStart = true;
 

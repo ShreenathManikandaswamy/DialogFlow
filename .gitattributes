@@ -1,0 +1,1 @@
+Assets/StreamingAssets/sherpa-models/zipformer-en-2023-06-26/encoder-epoch-99-avg-1.onnx filter=lfs diff=lfs merge=lfs -text

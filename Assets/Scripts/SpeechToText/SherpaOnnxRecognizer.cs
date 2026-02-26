@@ -381,11 +381,14 @@ namespace DialogFlow.SpeechToText
             // Enable native debug logs in development builds (helps diagnose ORT/model load failures).
             config.model_config.debug = enableNativeDebugLogs ? 1 : 0;
             // This model is a streaming transducer (zipformer encoder/decoder/joiner).
-            // sherpa-onnx expects model_type to select which model config to use.
-            config.model_config.model_type = AllocCString("zipformer2");
-            // tokens.txt uses SentencePiece-style tokens (leading '▁'), i.e. BPE/unigram units.
-            config.model_config.modeling_unit = AllocCString("bpe");
-            config.model_config.bpe_vocab = HasFile(bpeModelPath) ? AllocCString(bpeModelPath) : IntPtr.Zero;
+            // NOTE: Some exported English streaming packages use model_type=zipformer (not zipformer2).
+            // Using the wrong model_type can crash native init due to missing metadata keys.
+            config.model_config.model_type = AllocCString("zipformer");
+            // Some English zipformer packages ship without bpe.model (tokens are plain characters).
+            // If bpe.model is missing but we force modeling_unit=bpe, native config validation fails.
+            bool hasBpeModel = HasFile(bpeModelPath);
+            config.model_config.modeling_unit = hasBpeModel ? AllocCString("bpe") : AllocCString("char");
+            config.model_config.bpe_vocab = hasBpeModel ? AllocCString(bpeModelPath) : IntPtr.Zero;
             config.model_config.tokens_buf = IntPtr.Zero;
             config.model_config.tokens_buf_size = 0;
 
