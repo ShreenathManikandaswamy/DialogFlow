@@ -20,7 +20,9 @@ namespace DialogFlow.SpeechToText
 
         public event Action<string> OnPartial;
         public event Action<string> OnFinal;
-    public event Action<string> OnStatus;
+        public event Action<string> OnStatus;
+
+        public bool IsListening => _listeningEnabled;
 
         private ISpeechRecognizer _recognizer;
         private SimpleEnergyVad _vad;
@@ -37,6 +39,8 @@ namespace DialogFlow.SpeechToText
         private bool _hasMicPermission;
         private bool _modelReady;
         private bool _micStarted;
+
+        private bool _listeningEnabled = true;
 
         private string _lastStatus;
 
@@ -120,7 +124,7 @@ namespace DialogFlow.SpeechToText
             {
                 TryAssignRecognizerFromTask();
 
-                if (_hasMicPermission && !_micStarted && microphoneStream != null && _recognizer != null && _recognizer.IsAvailable)
+                if (_listeningEnabled && _hasMicPermission && !_micStarted && microphoneStream != null && _recognizer != null && _recognizer.IsAvailable)
                 {
                     EmitStatus("Starting microphone...");
                     microphoneStream.StartMic();
@@ -238,6 +242,8 @@ namespace DialogFlow.SpeechToText
 
         private void OnMicSamples(float[] samples16k)
         {
+            if (!_listeningEnabled) return;
+
             // Assign recognizer once the background init finishes.
             TryAssignRecognizerFromTask();
 
@@ -312,6 +318,47 @@ namespace DialogFlow.SpeechToText
         private void EmitFinal(string text)
         {
             OnFinal?.Invoke(text);
+        }
+
+        public void PauseListening()
+        {
+            if (!_listeningEnabled) return;
+            _listeningEnabled = false;
+
+            _inSpeech = false;
+            _silenceAccum = 0f;
+            _lastPartial = string.Empty;
+            EmitPartial(string.Empty);
+
+            if (_recognizer != null && _recognizer.IsAvailable)
+            {
+                _recognizer.ResetStream();
+            }
+
+            if (microphoneStream != null && microphoneStream.IsRunning)
+            {
+                microphoneStream.StopMic();
+                _micStarted = false;
+            }
+
+            EmitStatus("Listening paused");
+        }
+
+        public void ResumeListening()
+        {
+            if (_listeningEnabled) return;
+            _listeningEnabled = true;
+
+            EmitStatus("Listening resumed");
+
+            // Attempt to start the mic immediately if everything is ready.
+            // (BootstrapCoroutine will also keep trying if needed.)
+            if (_hasMicPermission && !_micStarted && microphoneStream != null && _recognizer != null && _recognizer.IsAvailable)
+            {
+                microphoneStream.StartMic();
+                _micStarted = microphoneStream.IsRunning;
+                EmitStatus(_micStarted ? "Microphone started" : "Microphone failed to start");
+            }
         }
 
         private static void LogFileIfExists(string label, string path)
