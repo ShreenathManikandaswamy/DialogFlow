@@ -288,8 +288,6 @@ namespace DialogFlow.SpeechToText
                 EmitFinal(nativeFinal);
                 _inSpeech = false;
                 _silenceAccum = 0f;
-                _lastPartial = string.Empty;
-                EmitPartial(string.Empty);
             }
 
             if (_inSpeech && !speech && _silenceAccum >= endpointSilenceSeconds)
@@ -302,9 +300,11 @@ namespace DialogFlow.SpeechToText
                 {
                     EmitFinal(toFinalize);
                 }
-
-                _lastPartial = string.Empty;
-                EmitPartial(string.Empty);
+                else
+                {
+                    _lastPartial = string.Empty;
+                    EmitPartial(string.Empty);
+                }
 
                 _recognizer.ResetStream();
             }
@@ -317,6 +317,10 @@ namespace DialogFlow.SpeechToText
 
         private void EmitFinal(string text)
         {
+            // When a final arrives, clear partial UI immediately.
+            _lastPartial = string.Empty;
+            EmitPartial(string.Empty);
+
             OnFinal?.Invoke(text);
         }
 
